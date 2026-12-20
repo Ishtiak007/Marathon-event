@@ -1,0 +1,56 @@
+Normal CMD: docker run hello-world
+
+next: 
+docker run -dit --name Linux(ekhane nijer icchay nam diba) -p 9871:9870 macio232/hadoop-pseudo-distributed-mode
+
+1. docker start Linux -(Linux pc te karent dilam)
+
+2. docker ps -(Linux pc on ache naki)
+
+2. docker exec -it Linux bash -( Linux er vitor dhuklam,root dekhle bujhbo..)
+
+
+
+3. Windos er pc theke amra CMD te command likhe linux pc er vitor folder create korbo:
+   docker exec Linux mkdir -p /tmp/lab
+
+4. je 3ta file amar windos e ase..sei 3ta file copy kore ami Windos CMD theke Linux PC te Paste korbo:
+
+
+docker cp C:\hive_data\Customer.csv Linux:/tmp/lab/Customer.csv
+
+
+5. hdfs dfs -mkdir -p /bankdbm -(etar mane tumi j database banaiteso..sei database ei folder e thakbe)
+
+6. hive -(er vitor query likhba)
+
+
+
+root@9cd88e0416ff:/# cat ~/.hivehistory
+CREATE DATABASE IF NOT EXISTS BankDB;
+USE BankDB;
+SHOW DATABASES;
+CREATE TABLE Customer(
+customer_id BIGINT,name VARCHAR(100),email VARCHAR(100
+)
+ROW FORMAT DELIMITED
+STORED AS TESTFILE
+LOCATION '/bankdb/Customer';
+CREATE TABLE Customer (
+customer_id BIGINT, name VARCHAR(100), email VARCHAR(100)
+)
+ROW FORMAT DELIMITED
+FIELDS TERMINATED BY ','
+STORED AS TEXTFILE
+LOCATION '/bankdb/Customer';
+show tables
+;
+LOAD DATA LOCAL INPATH '
+LOAD DATA LOCAL INPATH 'tmp/lab/Customer.csv' OVERWRITE INTO TABLE Customer;
+LOAD DATA LOCAL INPATH '/tmp/lab/Customer.csv' OVERWRITE INTO TABLE Customer;
+SELECT * FROM Customer;
+cat ~/.hivehistory
+;
+quit;
+
+
